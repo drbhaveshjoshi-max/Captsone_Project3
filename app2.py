@@ -1,9 +1,19 @@
-import os
-import joblib
-import numpy as np
-import pandas as pd
 import streamlit as st
-from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+import pandas as pd
+import numpy as np
+import joblib
+import kagglehub
+import os
+
+# Download FER Emotion Detection Dataset
+path = kagglehub.dataset_download("ananthu017/emotion-detection-fer")
+
+st.success("Dataset downloaded successfully!")
+
+st.write("Dataset location:", path)
+
+# Display dataset files
+st.write("Files available:", os.listdir(path))
 
 # --- Page Configuration ---
 st.set_page_config(
